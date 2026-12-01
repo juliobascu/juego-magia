@@ -1,0 +1,25 @@
+<section class="panel quests">
+  <h2>Misiones</h2>
+  <p class="hint">Objetivos que guían tu progreso en el mundo.</p>
+
+  <ul class="quest-list">
+    @for (q of game.state()?.quests ?? []; track q.id) {
+      <li [class]="q.status">
+        <div class="quest-title">{{ q.title }}</div>
+        <p class="quest-desc">{{ q.description }}</p>
+        @if (q.status !== 'completed') {
+          <div class="quest-progress">
+            <div class="bar">
+              <div class="fill" [style.width.%]="game.pct(q.progress, q.target)"></div>
+            </div>
+            <span>{{ q.progress }} / {{ q.target }}</span>
+          </div>
+        }
+        <span class="reward">+{{ q.reward_xp }} XP</span>
+        @if (q.status === 'completed') {
+          <span class="done">✓ Completada</span>
+        }
+      </li>
+    }
+  </ul>
+</section>

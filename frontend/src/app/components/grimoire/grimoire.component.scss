@@ -1,0 +1,124 @@
+.inventory-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+  min-height: 2.5rem;
+}
+
+.rune-chip {
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: transform 0.15s, border-color 0.15s;
+}
+
+.rune-chip:hover {
+  transform: translateY(-1px);
+}
+
+.rune-chip.rune {
+  border-color: #6a9fd4;
+}
+
+.rune-chip.spell {
+  border-color: #d4a86a;
+  background: rgba(180, 130, 60, 0.15);
+}
+
+.rune-chip.selected-a,
+.rune-chip.selected-b {
+  border-color: var(--accent);
+  box-shadow: 0 0 8px rgba(180, 140, 255, 0.35);
+}
+
+.empty {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.combine-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.slot {
+  min-width: 100px;
+  padding: 1rem;
+  text-align: center;
+  border: 2px dashed var(--border);
+  border-radius: 8px;
+  color: var(--text-muted);
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.plus {
+  font-size: 1.5rem;
+  color: var(--gold);
+}
+
+.actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.btn-primary,
+.btn-secondary {
+  flex: 1;
+  padding: 0.65rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #3d5a4a, #6a9f7a);
+  color: #eef8f0;
+}
+
+.btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: var(--surface-2);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.result {
+  margin-top: 1rem;
+  padding: 0.6rem;
+  border-radius: 6px;
+  background: rgba(106, 159, 122, 0.15);
+  color: #a8d4b8;
+  font-size: 0.9rem;
+}
+
+.spells-known {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.spells-known h3 {
+  font-size: 0.95rem;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+
+.spells-known ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}

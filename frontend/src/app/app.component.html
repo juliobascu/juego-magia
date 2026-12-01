@@ -1,0 +1,36 @@
+<div class="game-shell">
+  <header class="header">
+    <div>
+      <h1>Grimorio Isekai</h1>
+      <p class="subtitle">ARPG en tiempo real · Meditar · Combinar · Subir de nivel</p>
+    </div>
+    <button type="button" class="btn-reset" (click)="reset()" [disabled]="game.loading()">
+      Nueva partida
+    </button>
+  </header>
+
+  @if (game.error()) {
+    <div class="banner error">{{ game.error() }}</div>
+  }
+
+  @if (game.loading() && !game.state()) {
+    <p class="loading">Conectando con el reino...</p>
+  } @else if (game.state()) {
+    <app-player-stats />
+    <app-rpg-scene />
+
+    <main class="grid">
+      <app-quests-panel />
+      <app-biome-selector />
+      <div class="adventure-column">
+        <app-meditation-action />
+        <app-combat-panel />
+      </div>
+      <app-grimoire />
+    </main>
+
+    @if (game.state()?.last_message) {
+      <footer class="event-log">{{ game.state()!.last_message }}</footer>
+    }
+  }
+</div>

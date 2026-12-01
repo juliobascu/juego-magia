@@ -1,0 +1,43 @@
+@if (game.state(); as s) {
+  <div class="stats-bar">
+    <div class="stat-block level">
+      <span class="label">Nivel</span>
+      <strong>{{ s.level }}</strong>
+    </div>
+
+    <div class="stat-block bar-block">
+      <div class="bar-head">
+        <span>Vida</span>
+        <span>{{ s.hp }} / {{ s.max_hp }}</span>
+      </div>
+      <div class="bar hp">
+        <div class="fill" [style.width.%]="game.pct(s.hp, s.max_hp)"></div>
+      </div>
+    </div>
+
+    <div class="stat-block bar-block">
+      <div class="bar-head">
+        <span>Maná</span>
+        <span>{{ s.mana }} / {{ s.max_mana }}</span>
+      </div>
+      <div class="bar mana">
+        <div class="fill" [style.width.%]="game.pct(s.mana, s.max_mana)"></div>
+      </div>
+    </div>
+
+    <div class="stat-block bar-block xp-block">
+      <div class="bar-head">
+        <span>Experiencia</span>
+        <span>{{ s.xp }} / {{ s.xp_to_next }}</span>
+      </div>
+      <div class="bar xp">
+        <div class="fill" [style.width.%]="game.pct(s.xp, s.xp_to_next)"></div>
+      </div>
+    </div>
+
+    <div class="stat-block kills">
+      <span class="label">Derrotas</span>
+      <strong>{{ s.total_kills }}</strong>
+    </div>
+  </div>
+}

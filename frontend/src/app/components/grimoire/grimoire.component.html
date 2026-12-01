@@ -1,0 +1,55 @@
+<section class="panel">
+  <h2>Grimorio y Alquimia</h2>
+  <p class="hint">Combina dos runas o hechizos para descubrir magia nueva.</p>
+
+  <div class="inventory-grid">
+    @for (item of inventory(); track item) {
+      <button
+        type="button"
+        class="rune-chip"
+        [class.rune]="runes().includes(item)"
+        [class.spell]="spells().includes(item)"
+        [class.selected-a]="runeA() === item"
+        [class.selected-b]="runeB() === item"
+        (click)="pickRune(item)"
+      >
+        {{ format(item) }}
+      </button>
+    } @empty {
+      <p class="empty">Aún no has descubierto runas. Medita en un bioma.</p>
+    }
+  </div>
+
+  <div class="combine-slot">
+    <div class="slot">{{ runeA() ? format(runeA()) : 'Runa 1' }}</div>
+    <span class="plus">+</span>
+    <div class="slot">{{ runeB() ? format(runeB()) : 'Runa 2' }}</div>
+  </div>
+
+  <div class="actions">
+    <button type="button" class="btn-secondary" (click)="clearSelection()">Limpiar</button>
+    <button
+      type="button"
+      class="btn-primary"
+      [disabled]="!runeA() || !runeB() || loading()"
+      (click)="combine()"
+    >
+      {{ loading() ? 'Combinando...' : 'Combinar' }}
+    </button>
+  </div>
+
+  @if (lastCombineMsg()) {
+    <p class="result">{{ lastCombineMsg() }}</p>
+  }
+
+  @if (spells().length) {
+    <div class="spells-known">
+      <h3>Hechizos descubiertos</h3>
+      <ul>
+        @for (s of spells(); track s) {
+          <li>{{ format(s) }}</li>
+        }
+      </ul>
+    </div>
+  }
+</section>

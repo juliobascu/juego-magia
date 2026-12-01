@@ -1,0 +1,40 @@
+<section class="panel combat">
+  <h2>Combate ARPG</h2>
+  <p class="hint">Barra rápida — también usa teclas <kbd>1</kbd> a <kbd>4</kbd>:</p>
+
+  <div class="controls-box">
+    <div><kbd>WASD</kbd> Mover</div>
+    <div><kbd>Shift</kbd> Esquiva</div>
+    <div><kbd>J</kbd> Atacar</div>
+  </div>
+
+  @if (game.state(); as s) {
+    <div class="spell-buttons">
+      @for (action of hotbar(); track action.id) {
+        <button
+          type="button"
+          class="spell-btn"
+          [class.selected]="isSelected(action.id)"
+          (click)="selectAction(action.id)"
+        >
+          <span class="slot">[{{ action.slot }}]</span>
+          <span class="name">{{ action.label }}</span>
+          <span class="meta">{{ action.power }} dmg · {{ action.mana }} MP</span>
+        </button>
+      }
+    </div>
+
+    <p class="element-tip">Recoge orbes azules (maná) y verdes (vida). Combos dan más XP.</p>
+
+    <div class="actions">
+      @if (canSpawnBoss()) {
+        <button type="button" class="btn-boss" (click)="spawnBoss()">
+          Invocar jefe
+        </button>
+      }
+      <button type="button" class="btn-rest" [disabled]="game.loading()" (click)="rest()">
+        Descansar
+      </button>
+    </div>
+  }
+</section>

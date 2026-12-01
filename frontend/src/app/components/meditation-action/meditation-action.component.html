@@ -1,0 +1,36 @@
+<section class="panel">
+  <h2>Acciones — Meditación</h2>
+
+  @if (selectedBiome(); as biome) {
+    <p class="location">Ubicación: <strong>{{ biome.name }}</strong></p>
+
+    <div class="progress-block">
+      <div class="progress-label">
+        <span>Conocimiento del bioma</span>
+        <span>{{ biome.progress }} / {{ biome.progress_max }}</span>
+      </div>
+      <div class="progress-bar">
+        <div
+          class="progress-fill"
+          [style.width.%]="(biome.progress / biome.progress_max) * 100"
+        ></div>
+      </div>
+      @if (biome.rune_unlocked) {
+        <p class="unlocked">Runa {{ biome.base_rune | titlecase }} dominada</p>
+      } @else {
+        <p class="hint">Al 100% desbloquearás la Runa {{ biome.base_rune | titlecase }}. Meditar también recupera maná.</p>
+      }
+    </div>
+
+    <button
+      type="button"
+      class="btn-meditate"
+      [disabled]="loading() || !biome.accessible"
+      (click)="meditate()"
+    >
+      {{ loading() ? 'Meditando...' : 'Meditar' }}
+    </button>
+  } @else {
+    <p class="hint">Selecciona un bioma en el mapa para comenzar.</p>
+  }
+</section>

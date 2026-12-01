@@ -1,0 +1,40 @@
+.rpg-shell {
+  border: 4px solid #f0f0f0;
+  outline: 3px solid #1a2870;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #000;
+  box-shadow:
+    0 0 0 2px #2840a0,
+    0 8px 32px rgba(0, 0, 0, 0.5);
+  margin-bottom: 1rem;
+}
+
+.rpg-chrome {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.35rem 0.75rem;
+  background: linear-gradient(180deg, #2840a0, #1a2870);
+  color: #fff;
+  font-family: 'Courier New', monospace;
+  font-size: 0.75rem;
+}
+
+.mode {
+  font-weight: bold;
+  color: #ffe878;
+}
+
+.tip {
+  color: #c0d0ff;
+}
+
+.rpg-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  cursor: crosshair;
+}

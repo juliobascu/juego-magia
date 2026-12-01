@@ -1,0 +1,75 @@
+.stats-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.85rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 1rem;
+}
+
+.stat-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.level, .kills {
+  min-width: 4rem;
+  text-align: center;
+}
+
+.level strong, .kills strong {
+  font-size: 1.4rem;
+  color: var(--gold);
+}
+
+.label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.bar-block {
+  flex: 1;
+  min-width: 120px;
+}
+
+.xp-block {
+  flex: 1.2;
+}
+
+.bar-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.bar {
+  height: 10px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.bar .fill {
+  height: 100%;
+  transition: width 0.35s ease;
+}
+
+.bar.hp .fill { background: linear-gradient(90deg, #8b3030, #e06060); }
+.bar.mana .fill { background: linear-gradient(90deg, #304080, #6090e0); }
+.bar.xp .fill { background: linear-gradient(90deg, #5a8040, #a0d060); }
+
+@media (max-width: 720px) {
+  .stats-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

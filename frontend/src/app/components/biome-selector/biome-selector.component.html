@@ -1,0 +1,30 @@
+<section class="panel">
+  <h2>Mapa — Exploración</h2>
+  <p class="hint">Clic en el mapa 2D o elige un bioma aquí.</p>
+
+  <ul class="biome-list">
+    @for (biome of biomes(); track biome.id) {
+      <li>
+        <button
+          type="button"
+          class="biome-card"
+          [class.selected]="selectedId() === biome.id"
+          [class.locked]="!biome.accessible"
+          [disabled]="!biome.accessible"
+          (click)="select(biome.id, biome.accessible)"
+        >
+          <span class="biome-name">{{ biome.name }}</span>
+          <span class="biome-desc">{{ biome.description }}</span>
+          @if (!biome.accessible) {
+            <span class="lock">🔒 {{ biome.lock_reason }}</span>
+          } @else {
+            <span class="progress-tag">
+              Nv.{{ biome.min_level }} · {{ biome.progress }}% · {{ biome.base_rune | titlecase }}
+              @if (biome.rune_unlocked) { ✓ }
+            </span>
+          }
+        </button>
+      </li>
+    }
+  </ul>
+</section>

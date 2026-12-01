@@ -1,0 +1,210 @@
+.controls-box {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.controls-box kbd {
+  background: #111;
+  border: 1px solid #555;
+  padding: 0.1rem 0.35rem;
+  border-radius: 3px;
+  color: #ffe878;
+  font-family: monospace;
+}
+
+.equipped {
+  font-size: 0.85rem;
+  margin-bottom: 0.6rem;
+  color: var(--text-muted);
+}
+
+.equipped strong {
+  color: var(--gold);
+}
+
+.spell-btn .slot {
+  font-size: 0.7rem;
+  color: var(--gold);
+  margin-right: 0.35rem;
+}
+
+.spell-btn.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 10px rgba(180, 140, 255, 0.35);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.enemy-card {
+  padding: 1rem;
+  border: 1px solid #6a4040;
+  border-radius: 10px;
+  background: rgba(80, 30, 30, 0.25);
+}
+
+.enemy-card.boss {
+  border-color: #a07020;
+  background: rgba(100, 70, 20, 0.2);
+  box-shadow: 0 0 16px rgba(200, 150, 50, 0.15);
+}
+
+.enemy-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.enemy-head strong {
+  color: #e8a0a0;
+  font-size: 1.05rem;
+}
+
+.badge {
+  font-size: 0.7rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  background: #8a6020;
+  color: #ffe8a0;
+}
+
+.element {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.bar-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.enemy-hp-bar {
+  height: 12px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 0.3rem 0 1rem;
+  border: 1px solid var(--border);
+}
+
+.enemy-hp-bar .fill {
+  height: 100%;
+  background: linear-gradient(90deg, #602020, #c04040);
+  transition: width 0.3s ease;
+}
+
+.attack-hint {
+  margin-bottom: 0.5rem;
+}
+
+.spell-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.spell-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+}
+
+.spell-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.spell-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.spell-btn .meta {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.btn-flee {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #805050;
+  border-radius: 6px;
+  background: transparent;
+  color: #c99090;
+  cursor: pointer;
+}
+
+.explore-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.btn-explore,
+.btn-boss,
+.btn-rest {
+  padding: 0.75rem;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-explore {
+  background: linear-gradient(135deg, #5a2020, #9a4040);
+  color: #ffe8e8;
+}
+
+.btn-boss {
+  background: linear-gradient(135deg, #6a5010, #a88030);
+  color: #fff8e0;
+}
+
+.btn-rest {
+  background: var(--surface-2);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.warn {
+  margin-top: 0.75rem;
+  color: #c97878;
+  font-size: 0.85rem;
+}
+
+.empty {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.element-tip {
+  font-size: 0.75rem;
+  color: #8090b0;
+  margin: -0.25rem 0 1rem;
+  padding: 0.4rem 0.6rem;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 6px;
+}
