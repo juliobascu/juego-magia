@@ -1,6 +1,8 @@
 """
 API REST — JuegoMagia Isekai
 """
+import os
+
 from flask import Flask, jsonify, request
 from flask_cors import CORS
 
@@ -14,7 +16,8 @@ from game_logic import (
 )
 
 app = Flask(__name__)
-CORS(app, origins=["http://localhost:4200", "http://127.0.0.1:4200"])
+_origins = os.environ.get("CORS_ORIGINS", "http://localhost:4200,http://127.0.0.1:4200").split(",")
+CORS(app, origins=[o.strip() for o in _origins if o.strip()])
 
 
 def _player_id_from_request() -> str | None:
